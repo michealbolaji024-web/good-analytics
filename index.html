@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Analytics</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-blue: #1a73e8;
+            --hover-blue: #1557b0;
+            --bg-light: #f8f9fa;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Adjust body padding for fixed navbar */
+        body {
+            padding-top: 56px;
+        }
+
+        .analytics-banner {
+            background-color: #f2f2f2;
+            padding: 18px 0;
+        }
+
+        .analytics-text {
+            font-size: 16px;
+            color: #333;
+            margin: 0;
+        }
+
+        .analytics-btn {
+            background: var(--primary-blue);
+            color: #fff;
+            border: none;
+            padding: 10px 25px;
+            font-weight: 600;
+            border-radius: 4px;
+            white-space: nowrap;
+            transition: background 0.2s ease-in-out;
+        }
+
+        .analytics-btn:hover {
+            background: var(--hover-blue);
+            color: #fff;
+        }
+
+        /* Custom path and feature cards */
+        .analytics-card {
+            background: #fff;
+            border: 1px solid #dadce0;
+            border-radius: 8px;
+            padding: 24px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .analytics-card img {
+            max-height: 180px;
+            object-fit: contain;
+            width: 100%;
+        }
+
+        .analytics-card h2 {
+            font-size: 1.25rem;
+            font-weight: 500;
+            margin-top: 15px;
+            color: #202124;
+        }
+
+        .analytics-card p {
+            font-size: 0.95rem;
+            color: #5f6368;
+            flex-grow: 1;
+        }
+
+        /* Responsive video wrappers */
+        .video-box {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%; /* 16:9 Aspect Ratio */
+            overflow: hidden;
+            background: #000;
+        }
+
+        .video-box iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        footer h4, footer h5 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #202124;
+        }
+
+        footer p, footer a {
+            font-size: 0.9rem;
+            color: #5f6368;
+        }
+
+        footer a:hover {
+            color: var(--primary-blue) !important;
+            text-decoration: underline !important;
+        }
+
+        /* Clean styling for section graphic components */
+        .icon-img-wrapper {
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+        .icon-img-wrapper img {
+            max-height: 100%;
+            max-width: 120px;
+            object-fit: contain;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+        <div class="container-fluid px-lg-4">
+            <a class="navbar-brand fw-medium d-flex align-items-center gap-2" href="#">
+                <img src="https://www.gstatic.com/analytics-suite/header/suite/v2/ic_analytics.svg" alt="" width="24" height="24">
+                Google Analytics
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Overview</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Developer documentation</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Related product
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Action</a></li>
+                            <li><a class="dropdown-item" href="#">Another action</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#">Something else here</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">More</a>
+                    </li>
+                </ul>
+
+                <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
+                    <button class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-2" type="button">
+                        <i class="bi bi-globe"></i> English
+                    </button>
+                    <button class="btn btn-link text-dark p-1" type="button" aria-label="Options">
+                        <i class="bi bi-three-dots-vertical fs-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="analytics-banner">
+        <div class="container-fluid px-lg-4">
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3">
+                <p class="analytics-text">
+                    With Google Analytics, you can fine-tune your digital strategy,
+                    optimize your campaigns, and take your online presence to new heights.
+                </p>
+                <button class="analytics-btn align-self-start align-self-sm-auto">
+                    Go to Analytics
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <div class="container-fluid py-3 px-lg-4 text-white" style="background:#e87500;">
+        Try the MCP server for Google Analytics.
+        Install from <a href="#" class="text-white fw-semibold text-decoration-underline">GitHub</a>,
+        and see the <a href="#" class="text-white fw-semibold text-decoration-underline">announcement</a> for more details.
+    </div>
+
+    <section class="hero-section py-5">
+        <div class="container">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-5 order-2 order-lg-1">
+                    <h1 class="display-5 fw-bold mb-3">
+                        Start learning about <br class="d-none d-sm-block"> Google Analytics
+                    </h1>
+                    <p class="text-secondary lead fs-6 mb-4">
+                        Google Analytics is the go-to platform for millions of website and app owners seeking to gain a
+                        deeper understanding of their website and app performance. With Google Analytics, you can
+                        fine-tune your digital strategy, optimize your campaigns, and take your online presence to new heights.
+                    </p>
+                    <a href="#" class="btn btn-primary px-4 py-2 fw-semibold mb-4">
+                        Choose your path
+                    </a>
+                    <div class="mt-2">
+                        <p class="mb-2 small text-muted">
+                            <strong><em>New to Google Analytics?</em></strong>
+                            Check out our <a href="#" class="text-decoration-none">free courses</a> to get started.
+                        </p>
+                        <p class="mb-0 small text-muted">
+                            <strong><em>Looking for developer documentation?</em></strong>
+                            See <a href="#" class="text-decoration-none">Google Analytics for developers</a>.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-7 order-1 order-lg-2 text-center">
+                    <img src="https://developers.google.com/static/analytics/images/landing-page/Rectangular-16x9/E02877824-GMP-Google-Analytics-Help-Center-Assets-Apr23-Graphic-1.1@300x.svg"
+                        alt="Analytics Graphic Overview" class="img-fluid w-100 style-img" style="max-width: 600px;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="fw-semibold mb-4">Choose Your Path</h2>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="analytics-card">
+                        <div>
+                            <img src="https://developers.google.com/static/analytics/images/landing-page/Rectangular-16x9/E02877824-GMP-Google-Analytics-Help-Center-Assets-Apr23-Graphic-4.1@300x.svg"
+                                class="img-fluid mb-3" alt="Beginners icon">
+                            <h2>Analytics for beginners and small businesses</h2>
+                            <p>For anyone who's new to Google Analytics or simply needs to understand its fundamentals.</p>
+                        </div>
+                        <a href="#" class="btn btn-outline-primary w-100 mt-3">Get started</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="analytics-card">
+                        <div>
+                            <img src="https://developers.google.com/static/analytics/images/landing-page/Rectangular-16x9/E02877824-GMP-Google-Analytics-Help-Center-Assets-Apr23-Graphic-3.1@300x.svg"
+                                class="img-fluid mb-3" alt="Marketers icon">
+                            <h2>Analytics for marketing specialists and digital analysts</h2>
+                            <p>For marketers or data analysts looking to explore Google Analytics, including advanced features and capabilities.</p>
+                        </div>
+                        <a href="#" class="btn btn-outline-primary w-100 mt-3">Get started</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-12">
+                    <div class="analytics-card">
+                        <div>
+                            <img src="https://developers.google.com/static/analytics/images/landing-page/Rectangular-16x9/E02877824-GMP-Google-Analytics-Help-Center-Assets-Apr23-Graphic-5.1@300x.svg"
+                                class="img-fluid mb-3" alt="Developers icon">
+                            <h2>Analytics for developers</h2>
+                            <p>For developers who want to tag a website or app, set up events or ecommerce, or build custom Analytics functionality.</p>
+                        </div>
+                        <a href="#" class="btn btn-outline-primary w-100 mt-3">Get started</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-5">
+                    <h2 class="fw-bold mb-3">Take the Analytics Academy course on Skillshop</h2>
+                    <p class="text-secondary">
+                        Google provides free courses to help you get started with Google Analytics. First, learn how Google Analytics works and create your account and property. Then, learn how to navigate the Google Analytics web interface, use reports for your business, and manage the data you send.
+                    </p>
+                    <a href="#" class="btn btn-primary px-4 py-2 mt-2">Get started</a>
+                </div>
+                <div class="col-lg-7">
+                    <div class="ratio ratio-16x9 shadow-sm rounded overflow-hidden">
+                        <iframe src="https://www.youtube.com/embed/A6-xw1bEEzQ"
+                            title="Get started using Google Analytics"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 shadow-sm border-0 overflow-hidden">
+                        <div class="video-box">
+                            <iframe src="https://www.youtube.com/embed/UuE37-MM1ws"
+                                title="How to set up GA4 with GTM" allowfullscreen></iframe>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="h5 card-title fw-semibold">Get started with Google Analytics</h3>
+                            <p class="card-text text-secondary small">Learn how to set up Google Analytics on a website for the first time using Google Tag Manager.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 shadow-sm border-0 overflow-hidden">
+                        <div class="video-box">
+                            <iframe src="https://www.youtube.com/embed/maoedHuHJxQ"
+                                title="Turn insights into ROI" allowfullscreen></iframe>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="h5 card-title fw-semibold">Turn insights into ROI with Google Analytics</h3>
+                            <p class="card-text text-secondary small">Learn how Google Analytics helps uncover customer insights and improve campaign performance.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-12">
+                    <div class="card h-100 shadow-sm border-0 overflow-hidden">
+                        <div class="video-box">
+                            <iframe src="https://www.youtube.com/embed/SHh9VfvXVdw"
+                                title="Best practices for account structure" allowfullscreen></iframe>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="h5 card-title fw-semibold">Best practices for account structure</h3>
+                            <p class="card-text text-secondary small">Learn the best practice methods for safely organizing your enterprise Google Analytics account structure.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-4 text-start">
+                <a href="#" class="text-decoration-none fw-semibold d-inline-flex align-items-center gap-1">
+                    Watch more on the Google Analytics YouTube channel <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="container py-5">
+        <h2 class="display-6 fw-semibold mb-4">Continue learning</h2>
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border p-3">
+                    <div class="card-body">
+                        <div class="icon-img-wrapper text-start">
+                            <img src="https://developers.google.com/static/analytics/images/logo-whats-new-1.svg" alt="What's new brand asset">
+                        </div>
+                        <h3 class="h5 text-primary fw-semibold">What's New</h3>
+                        <p class="text-secondary card-text">Learn about new features, processing rules, updates and modular functionality in the release notes for Google Analytics.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border p-3">
+                    <div class="card-body">
+                        <div class="icon-img-wrapper text-start">
+                            <img src="https://developers.google.com/static/analytics/images/logo-discord.svg" alt="Discord brand asset">
+                        </div>
+                        <h3 class="h5 text-primary fw-semibold">Discord</h3>
+                        <p class="text-secondary card-text">Ask Google Analytics questions to a global vibrant community of engineering practitioners to help scale data structures.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-12">
+                <div class="card h-100 border p-3">
+                    <div class="card-body">
+                        <div class="icon-img-wrapper text-start">
+                            <img src="https://developers.google.com/static/analytics/images/logo-partner-portal-1_480.png" alt="Partner asset">
+                        </div>
+                        <h3 class="h5 text-primary fw-semibold">Ask an expert</h3>
+                        <p class="text-secondary card-text">Find localized Certified Partners and global Sales Partners who can help configure and support setups end-to-end.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container py-5 border-top">
+        <h2 class="display-6 fw-semibold mb-4">Learn about Google Analytics 360</h2>
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border p-3">
+                    <div class="card-body">
+                        <div class="icon-img-wrapper text-start">
+                            <img src="https://developers.google.com/static/analytics/images/logo-learn-with-gmp_480.png" alt="GMP Learn logo">
+                        </div>
+                        <h3 class="h5 text-primary fw-semibold">Learn with GMP</h3>
+                        <p class="text-secondary card-text">Deepen specialized operational tools by joining live instruction courses arranged around US, Canada, and LATAM timezones.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border p-3">
+                    <div class="card-body">
+                        <div class="icon-img-wrapper text-start">
+                            <img src="https://developers.google.com/static/analytics/images/logo-gmp-academy-1_480.png" alt="GMP Academy logo">
+                        </div>
+                        <h3 class="h5 text-primary fw-semibold">GMP Academy</h3>
+                        <p class="text-secondary card-text">Learn operational features for Google Analytics 360 matching structural modules in EMEA timezones.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-12">
+                <div class="card h-100 border p-3">
+                    <div class="card-body">
+                        <div class="icon-img-wrapper text-start">
+                            <i class="bi bi-building-fill text-warning fs-2"></i>
+                        </div>
+                        <h3 class="h5 text-primary fw-semibold">Enterprise Marketing Portal</h3>
+                        <p class="text-secondary card-text">Are you a certified GMP Partner? Access exclusive partner dashboard toolkits and custom API learning pathways directly.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container py-5 border-top">
+        <h2 class="display-6 fw-semibold mb-4">Developer Tools & Infrastructure</h2>
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border p-3">
+                    <div class="card-body">
+                        <div class="icon-img-wrapper text-start">
+                            <i class="bi bi-code-slash text-primary fs-2"></i>
+                        </div>
+                        <h3 class="h5 text-primary fw-semibold">Sample Code</h3>
+                        <p class="text-secondary card-text">Get started running Google Analytics API wrappers using client code SDKs and script components maintained on GitHub.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border p-3">
+                    <div class="card-body">
+                        <div class="icon-img-wrapper text-start">
+                            <img src="https://developers.google.com/static/analytics/images/gaDevGear_480.png" alt="Dev Gear logo">
+                        </div>
+                        <h3 class="h5 text-primary fw-semibold">Demos and Tools</h3>
+                        <p class="text-secondary card-text">Discover architectural configurations using live sandbox environments constructed specifically for platforms developers.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-12">
+                <div class="card h-100 border p-3">
+                    <div class="card-body">
+                        <div class="icon-img-wrapper text-start">
+                            <i class="bi bi-terminal-fill text-dark fs-2"></i>
+                        </div>
+                        <h3 class="h5 text-primary fw-semibold">API Environment Documentation</h3>
+                        <p class="text-secondary card-text">Review systematic collection dimensions, schemas, parameters, and metadata formats built across core cloud endpoints.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-primary py-5 mt-5">
+        <div class="container text-center text-white">
+            <h3 class="h2 fw-normal mb-3">Didn't find what you were looking for?</h3>
+            <p class="fs-5 mb-4 opacity-75">Search the Google Analytics documentation database directly.</p>
+            <div class="row justify-content-center">
+                <div class="col-lg-6 col-md-8 col-sm-10">
+                    <div class="input-group input-group-lg shadow-sm">
+                        <span class="input-group-text bg-white border-0"><i class="bi bi-search text-muted"></i></span>
+                        <input type="text" class="form-control border-0 fs-6" placeholder="Search the documentation...">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-light py-5">
+        <div class="container text-center">
+            <h3 class="h5 mb-3 fw-medium">Was this helpful?</h3>
+            <div class="d-flex justify-content-center gap-4 mb-4">
+                <button class="btn btn-link text-secondary p-0" type="button" aria-label="Thumbs Up"><i class="bi bi-hand-thumbs-up fs-2"></i></button>
+                <button class="btn btn-link text-secondary p-0" type="button" aria-label="Thumbs Down"><i class="bi bi-hand-thumbs-down fs-2"></i></button>
+            </div>
+            <button class="btn btn-primary px-4">Send feedback</button>
+        </div>
+    </section>
+
+    <footer class="bg-white pt-5 border-top">
+        <div class="container">
+            <div class="row text-center g-4 pb-5">
+                <div class="col-xl-2 col-md-4 col-6">
+                    <img src="https://www.gstatic.com/images/branding/product/1x/email_64dp.png" alt="" width="32" height="32" class="mb-2">
+                    <h5>Newsletter</h5>
+                    <p class="small mb-0 text-muted">Sign up for developer platform announcements</p>
+                </div>
+                <div class="col-xl-2 col-md-4 col-6">
+                    <img src="https://developers.google.com/static/analytics/images/logo-discord.svg" alt="" width="32" height="32" class="mb-2">
+                    <h5>Discord</h5>
+                    <p class="small mb-0 text-muted">Join Google Analytics community server</p>
+                </div>
+                <div class="col-xl-2 col-md-4 col-6">
+                    <img src="https://developers.google.com/static/analytics/images/logo-blog.svg" alt="" width="32" height="32" class="mb-2">
+                    <h5>Blog</h5>
+                    <p class="small mb-0 text-muted">Read official channel engineering articles</p>
+                </div>
+                <div class="col-xl-2 col-md-4 col-6">
+                    <img src="https://developers.google.com/static/site-assets/logo-github.svg" alt="" width="32" height="32" class="mb-2">
+                    <h5>GitHub</h5>
+                    <p class="small mb-0 text-muted">Download sample app scripts models</p>
+                </div>
+                <div class="col-xl-2 col-md-4 col-6">
+                    <img src="https://developers.google.com/static/site-assets/logo-stack-overflow.svg" alt="" width="32" height="32" class="mb-2">
+                    <h5>Stack Overflow</h5>
+                    <p class="small mb-0 text-muted">Query topics via system environment tags</p>
+                </div>
+                <div class="col-xl-2 col-md-4 col-6">
+                    <img src="https://www.gstatic.com/images/icons/material/product/2x/youtube_64dp.png" alt="" width="32" height="32" class="mb-2">
+                    <h5>Videos</h5>
+                    <p class="small mb-0 text-muted">Watch system updates stream sessions</p>
+                </div>
+            </div>
+
+            <hr class="text-muted opacity-25 my-4">
+
+            <div class="row pt-2 pb-5 text-start g-4">
+                <div class="col-md-4 col-sm-6">
+                    <h4 class="mb-3">Resources</h4>
+                    <ul class="list-unstyled d-flex flex-column gap-2">
+                        <li><a href="#" class="text-decoration-none">Help center</a></li>
+                        <li><a href="#" class="text-decoration-none">Developer site</a></li>
+                        <li><a href="#" class="text-decoration-none">Release notes</a></li>
+                        <li><a href="#" class="text-decoration-none">Get help</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <h4 class="mb-3">Join a community</h4>
+                    <ul class="list-unstyled d-flex flex-column gap-2">
+                        <li><a href="#" class="text-decoration-none">Developer community & updates</a></li>
+                        <li><a href="#" class="text-decoration-none">Analytics community forum</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 col-sm-12">
+                    <h4 class="mb-3">Product information</h4>
+                    <ul class="list-unstyled d-flex flex-column gap-2">
+                        <li><a href="#" class="text-decoration-none">Partner portal</a></li>
+                        <li><a href="#" class="text-decoration-none">Google Marketing Platform</a></li>
+                        <li><a href="#" class="text-decoration-none">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    
+</body>
+
+</html>
